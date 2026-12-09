@@ -1,0 +1,63 @@
+This page is for anyone reading or changing the code. For how to play, start at [Home](Home).
+
+The site is plain HTML, CSS and JavaScript modules. There is no build step and no server code: GitHub Pages serves the files as they are, and every game runs in the players' browsers.
+
+## The big picture
+
+- **The host's browser is the server.** `common/net.js`, shared by every game, connects the players' tabs directly to each other (WebRTC, through PeerJS). The tab that created the room holds the whole game. Players send it their actions; it applies each one with the game's `rules.act()` and sends every player only what `rules.viewFor()` gives for them.
+- **`viewFor` keeps the secrets.** Anything it returns, that player's browser can read, so a team's words, a hand of cards or a face-down discard must never reach someone who shouldn't see it. Each game has a test that plays random games and checks this after every step.
+- **Who's who.** Each tab has a secret token that only it and the host know. Everyone else only ever sees a separate public id, so nobody can connect as someone else.
+- **Saving.** The host saves the game in its browser as it goes, so a reload opens the room again. Each game's `normalizeState()` accepts games saved by older versions.
+- **Handing over.** A host who leaves sends the whole game to another player, who becomes the host under the same room code. The game's `shiftClock()` moves its times onto the new host's clock.
+- **Clocks and the bot.** A game with a timer sets a deadline, and `net.js` calls the game's `expire()` when it passes. Outrank's practice bot runs the same way: its moves are scheduled as deadlines, and it decides from what its own seat can see.
+- **One version per room.** Every tab in a room must run the same code. `BUILD` in `common/version.js` goes out with each connection, and a tab on different code reloads or waits. Bump it whenever `common/net.js`, `common/scoreboard.js` or a game's `js/rules.js` changes; the pull-request check insists.
+- **Drawing the screen.** Each game's `render()` redraws its screen from the latest view. `common/dom.js` keeps focus, typed text, open dropdowns, button presses and animations steady across those redraws.
+- **Views are checked.** A host could be running changed code, so each page cleans every view it receives against the game's list of fields (`VIEW_SHAPE`) and escapes anything a player typed.
+
+The long comment at the top of `common/net.js` describes every message between the host and the players.
+
+## What each file does
+
+| Path | What it does |
+| --- | --- |
+| `index.html` | The Game Night home page, listing the games, with a card to get back into a room this browser was in during the last 12 hours, or forget it, a box to join with just a room code, a summary of tonight's games to copy for the group chat, and this browser's past games (`common/home.js`) |
+| `manifest.webmanifest`, `images/icon-*.png` | What a phone needs to add the site to its home screen and open it like an app |
+| `common/net.js` | Connections, shared by every game: the host's browser runs the game and sends each player their own view. Also hands the game to another player when the host leaves. Each tab has a secret token that only it and the host know; everyone else only ever sees a separate public id, so nobody can connect as someone else. A room's clocks stand still while its host's page is closed |
+| `common/version.js` | The site's build number. Every tab in a room must run the same code, so a page that's out of date reloads itself, or asks the host to reload. Bump it whenever `common/net.js`, `common/scoreboard.js` or a game's `js/rules.js` changes; the pull-request check insists |
+| `common/scoreboard.js` | Keeps one scoreboard row per person: someone who comes back as a new player takes over the row under their name |
+| `common/setup.js` | Starts a game's page and does what every game does the same way: the landing form and symbol picker, rejoining, the invite, leaving, handing the game over, removing a player, taking the room to another game (with the heads-up before it moves), changing your symbol during a game, quick reactions, checking the connection when a phone wakes up, and the sound switch |
+| `common/games.js` | The list of games, with each one's page, connection prefix and storage keys, the waiting room's "Play something else" buttons, and which room to reopen when the room comes back to a game, and who this tab was in it |
+| `common/profile.js` | The symbols players can pick, and the one this browser remembers |
+| `common/records.js` | This browser's past games: noting each one (and later who won and its highlight), the tallies on the home page (practice games apart), the CSV export, and the summary of tonight's games |
+| `common/probe.js` | Finds which game a room code belongs to, for the home page, by asking the connection service whether each game's room is open |
+| `common/awake.js` | Keeps the host's screen on while others are playing |
+| `common/overlays.js` | What's drawn over a game rather than in it, so the game's redraws leave it alone: the heads-up before the room moves, reactions floating up, and the symbol picker |
+| `common/page.js` | Screen pieces every game shares: toasts (a tap, their ×, or Escape closes one), room codes pasted as invite links, the Rejoin button, two-click confirms (a double click doesn't confirm), the waiting room's invite box (copy, share, QR code), the pulsing "waiting on someone" signal, and the winners' confetti |
+| `common/dom.js` | Screen helpers: `esc()` for player text, keeps keyboard focus and typing across redraws, lets one-off animations finish across redraws (`fresh()`), tells screen readers what changed and reads out new chat messages, cleans up views from the host before they're drawn, and holds a redraw while a button is being pressed, so the click isn't lost |
+| `common/attention.js` | The tab's title, which says what's happening in the game ("Your turn · Outrank"), and flashes when the game needs someone whose tab is in the background |
+| `common/chat.js` | Finds the chat messages that are new since the last view, for sound cues and screen readers, and draws the quick reactions |
+| `common/qr.js`, `common/vendor/qrcodegen.js` | QR codes for invite links, drawn as SVG. The encoding is Project Nayuki's QR Code generator (MIT License), compiled from TypeScript and kept as it came, apart from an export line; its header says which version. ESLint skips `common/vendor/` |
+| `common/storage.js` | Saved state in the browser, with a key prefix per game (`<game>/js/keys.js`), and who each tab was in each room it has been in, so two tabs of one browser stay two players |
+| `common/sound.js` | Sound effects, made with Web Audio (no audio files) |
+| `common/base.css` | The shared look: colors, fonts, buttons, header, chat and reactions, player lists, symbols |
+| `<game>/index.html` | A game's landing page |
+| `images/` | The site icon and the pictures chat apps show when someone pastes a link. The pages point at the pictures with full addresses on txm3278.github.io, so a copy hosted elsewhere needs to change those |
+| `<game>/js/rules.js` | The game's rules, as pure functions: `act()` applies a player's action, `viewFor()` builds what one player may see |
+| `<game>/js/ui.js` | Draws the game screen from a view |
+| `<game>/js/main.js` | Starts the game and handles clicks and forms |
+| `<game>/test/rules.test.js` | Tests for the rules |
+| `<game>/test/ui.test.js` | Tests that draw the game's screens in Node, with a stand-in for the page (`common/testing/dom-stub.js`) |
+| `<game>/test/random-games.test.js` | Plays seeded random games, nonsense actions included, and checks every view after every step: nobody is sent a secret, every field is one the screen knows how to clean, and every screen draws |
+| `common/test/net.test.js` | Tests for the connections, with a stand-in for PeerJS (`common/testing/fake-peer.js`) |
+| `common/test/site.test.js` | Tests for the site-wide pieces: symbols, past games and their export, the "Play something else" buttons, finding a room's game, keeping the screen on, and tonight's summary |
+| `common/test/overlays.test.js` | Tests for the heads-up, floating reactions, the symbol picker and toasts, on a stand-in for the page (`common/testing/fake-dom.js`) |
+| `common/test/setup.test.js` | Tests for a game's page as `common/setup.js` runs it (the first page, invite links, the heads-up and staying behind, reactions) and for when `common/dom.js` redraws and where focus goes, on a stand-in for the page (`common/testing/fake-dom.js`) |
+| `common/test/shared.test.js` | Tests for the QR codes (each is scanned with the jsQR reader and must read back as its link), new chat messages, and the rooms offered for rejoining |
+| `common/types.d.ts`, `<game>/js/types.d.ts`, `types/` | Types for the type check: what a game's rules must provide, the messages between host and players, each game's views, and the parts of PeerJS the site uses. The browser never loads them |
+| `eslint.config.js`, `tsconfig.json` | Settings for ESLint and the type check |
+| `.github/workflows/check.yml` | Runs the tests, ESLint and the type check on every pull request, and checks the build number was bumped |
+| `.github/pull_request_template.md` | A checklist for changes: the build number, new state and view fields, rules text, phone widths |
+
+## Keeping these pages current
+
+These pages describe what the site does. A change that players would notice, or that changes how the code fits together, should update the page it belongs on in the same piece of work: the game's page for its rules and features, [In both games](In-both-games) or [Playing together](Playing-together) for shared ones, and this page for files.
