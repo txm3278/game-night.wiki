@@ -13,13 +13,15 @@ Every game on Game Night works the same way: one person makes a room, everyone e
 Players connect directly to each other in the browser (via PeerJS). Whoever creates a room keeps their tab open: their browser runs the game, and it asks before closing while others are playing.
 
 - **Leaving:** if the host needs to go, **Leave** passes the game to another player's browser, and everyone carries on within a second or two. The host can also hand the game to someone on purpose.
+  - **Checking first:** before handing the game on, Leave checks who's there. Each player's page answers at once if it's awake; anyone who hasn't answered within about a second (a phone that's gone to sleep, say) is skipped, and the game goes to the next. Players looking at the game come first, ahead of anyone whose page is out of sight (with a 💤 by their name), who may still answer for a while but isn't there to play. If nobody answers, it tries the first anyway, as before. **Make host** doesn't check: the host picked that player, so there's nobody else to try.
+  - **Leave during the heads-up** before the room moves to another game calls the move off at once: everyone stays, with the new host.
   - **If that player can't be reached:** after a few seconds the host is told so, and is still the host. **Leave** again tries someone else, and goes whether or not that works; with nobody else to try, it goes at once.
   - **Leave while the game is being handed over** waits for it to finish, rather than closing the room under the player taking it.
 - **If the host's tab closes:** the game is saved in their browser. The others are told so, and rejoin where they left off when the host opens the room again.
 - **If the host reloads:** the room opens again as it was, and any turn clock stands still while the room is closed.
 - **Screen on:** the host's screen stays on while others are playing, on browsers that allow it, since a phone that locks would stop the game for everyone.
 - **What next:** after a game, everyone votes for what to play next, and the host sees the votes beside the buttons for playing something else. The host still decides, or taps **Pick for us** to go where the most votes are. A new host starts the count again from the votes of those still in the room. See [What next?](In-both-games#what-next).
-- **Tonight's standings:** the host's browser keeps one table of the night for the whole room, and sends it to everyone. It's saved with the game, goes to the next host when the game changes hands, and goes along when the host takes the room to another game. See [Tonight's standings](In-both-games#tonights-standings).
+- **Tonight's standings:** the host's browser keeps one table of the night for the whole room, and sends it to everyone. It's saved with the game, goes to the next host when the game changes hands, and goes along when the host takes the room to another game. The host can also join two names into one person there, for someone who changed their name partway through the night. See [Tonight's standings](In-both-games#tonights-standings).
 - **Who's looking:** each page tells the host when it goes out of sight and when it's back, and the host shows everyone a 💤 by that name. See [Who's looking](In-both-games#whos-looking).
 
 ## Connections

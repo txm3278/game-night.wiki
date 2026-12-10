@@ -17,6 +17,8 @@ The vote for what's next, the night's standings, head to head and turn notificat
 - calls `noteResult()` on every page when a game ends, the host's included, with `players`, `winners`, `practice` (for games against a bot) and a `key` that stays the same for the same finished game;
 - calls `getAttention()` from `common/attention.js` at the moments a player is needed.
 
+A game played in teams or pairs also goes in `SIDE_GAMES` in `common/night.js`, so its winners count towards the best pair tonight.
+
 Whereabouts, the newest game, is a complete example of all of this.
 
 ## Checks a new game needs

@@ -2,7 +2,7 @@ These work the same way in every game: Crosstalk, Outrank and Whereabouts. For r
 
 ## Your symbol
 
-Pick one of 16 symbols on a game's first page. It shows next to your name for everyone in the room, and your browser remembers it. Tap it again to go without one.
+Pick one of 30 symbols on a game's first page: animals (a bear among them), plants and the sky, and a few things. It shows next to your name for everyone in the room, and your browser remembers it. Tap it again to go without one. The symbols sit in rows of six, on a phone and on a computer alike.
 
 To change it without leaving, tap your symbol (or the face by your name) in the player list: in Crosstalk's waiting room, or in Outrank's list of players.
 
@@ -38,11 +38,14 @@ One table for the whole evening, the same on everyone's screen: how many games e
 
 - **Game by game:** once the room has played more than one kind of game, a table for each follows the one for the whole night, the most played first. A **Drawn** column shows only if someone drew.
 - **Named:** Crosstalk's table adds up how many of the other team's words each player's team named at the end of each game (in the go after the game, or in a tiebreak).
-- **Share a picture:** makes a picture of the standings, with the date and every table, to post in the group chat. On a phone it opens the share sheet; elsewhere it saves the picture, named with the day, and the standings say so. A long table ends "and 4 more", and a long name is drawn smaller.
+- **Best pair:** under the night's games, the two people who won most often on the same side: on a Crosstalk team, or as Outrank partners. It takes at least 2 wins together, so it shows nothing until then. Pairs with as many wins together are all named (up to three, then "and 2 more pairs"). Whereabouts doesn't count towards it, since its winners each play for themselves.
+- **Share a picture:** makes a picture of the standings, with the date, the best pair and every table, to post in the group chat. On a phone it opens the share sheet; elsewhere it saves the picture, named with the day, and the standings say so. A long table ends "and 4 more", and a long name is drawn smaller.
+- **Copy the picture:** puts the same picture on the clipboard, to paste into a chat such as Discord. It shows only in browsers that can copy pictures, and the standings say whether it worked.
 - **The host keeps it:** the host's browser holds the table, so it carries on through a reload or a new host, and goes along when the host takes the room to another game. Taking the room back to a room from earlier in the night joins the two tables up, game by game, so none is lost or counted twice.
 - **What counts:** every finished game, team games included. Games against the practice bot don't count.
 - **A new night:** a break of more than four hours starts the table again.
 - **By name:** each row is a name. Someone who changes their name during the night gets a second row, and two people with the same name share one.
+- **Same person, two names?** The host can join the two from the standings: under **Same person, two names?**, pick a name, then the one it counts as, and **Join**. The two rows become one, under the second name, in every table and the best pair, on everyone's screen. Each join is listed with **Undo**. Two names that played in the same game are two people, so they can't be joined; and if both names turn up in a game later, the join goes. Only the host sees the joins and the way to make them; everyone else just sees the one row. The joins go with the table: through a reload, to a new host, and to the next game. This is separate from the joins on the home page, which are for your own device only.
 
 ## Who's looking
 
