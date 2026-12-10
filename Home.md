@@ -6,13 +6,15 @@ Game Night is a small site of games to play with friends, each on their own scre
 | --- | --- | --- |
 | [Crosstalk](Crosstalk) | 4–16, two teams | Give clues your team can decode without letting the other team crack your code. |
 | [Outrank](Outrank) | 2, plus watchers | Beat your opponent's cards with higher ones on a 5×5 board and hold the most ground. |
+| [Whereabouts](Whereabouts) | 3–10, plus watchers | Everyone knows where they are except the outsider: ask questions, spot the bluffer, and don't give the place away. |
 
 ## For players
 
 - **[Playing together](Playing-together):** making and joining a room, what the host does, and what happens when a connection drops.
 - **[Crosstalk](Crosstalk):** the rules, the host's settings, and everything else in a room.
 - **[Outrank](Outrank):** the rules, watching and taking a seat, the replay and its move ratings, and the host's options.
-- **[In both games](In-both-games):** your symbol, quick reactions, taking the room to the other game, your past games and tonight's summary.
+- **[Whereabouts](Whereabouts):** the rules and points, the host's settings, and what happens during and after a round.
+- **[In every game](In-both-games):** your symbol, quick reactions, taking the room to another game, voting for what's next, tonight's standings, notifications on your turn, your past games, head to head and tonight's summary.
 
 ## For developers
 

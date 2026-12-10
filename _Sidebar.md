@@ -5,7 +5,8 @@
 - [Playing together](Playing-together)
 - [Crosstalk](Crosstalk)
 - [Outrank](Outrank)
-- [In both games](In-both-games)
+- [Whereabouts](Whereabouts)
+- [In every game](In-both-games)
 
 **For developers**
 

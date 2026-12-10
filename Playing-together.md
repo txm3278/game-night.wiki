@@ -16,6 +16,8 @@ Players connect directly to each other in the browser (via PeerJS). Whoever crea
 - **If the host's tab closes:** the game is saved in their browser. The others are told so, and rejoin where they left off when the host opens the room again.
 - **If the host reloads:** the room opens again as it was, and any turn clock stands still while the room is closed.
 - **Screen on:** the host's screen stays on while others are playing, on browsers that allow it, since a phone that locks would stop the game for everyone.
+- **What next:** after a game, everyone votes for what to play next, and the host sees the votes beside the buttons for playing something else. The host still decides. A new host starts the count again from the votes of those still in the room. See [What next?](In-both-games#what-next).
+- **Tonight's standings:** the host's browser keeps one table of the night for the whole room, and sends it to everyone. It's saved with the game, goes to the next host when the game changes hands, and goes along when the host takes the room to another game. See [Tonight's standings](In-both-games#tonights-standings).
 
 ## Connections
 
@@ -26,5 +28,7 @@ When a phone wakes up or gets its network back, the page checks its connection s
 ## On a phone
 
 - **Install it:** add the site to your home screen and it opens like an app, full screen.
-- **Layouts:** both games are laid out for narrow screens. Crosstalk's header gets shorter, and its chat sits right under the game panel.
+- **Notifications:** switch on **Notify me on my turn** and your phone tells you when it's your turn while you're in another app, for a while. Once the phone has put the page to sleep it can't tell you, so keep the game close at hand when your turn is near. On an iPhone, add the site to your home screen first. See [Notifications on your turn](In-both-games#notifications-on-your-turn).
+- **Between games:** a bar at the foot of the screen holds the vote for what's next, tonight's standings and the switch for notifications. On a phone it keeps small, and the page leaves room for it at the end, so nothing has to stay hidden behind it.
+- **Layouts:** every game is laid out for narrow screens. Crosstalk's header gets shorter, and its chat sits right under the game panel.
 - **Messages** at the top of the screen close when you tap them (or their ×), or press Escape.

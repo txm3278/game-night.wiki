@@ -9,6 +9,16 @@ A new game lives in its own folder next to `crosstalk/` and `outrank/`, and reus
 4. In `js/ui.js`, pass player text through `esc()`, and clean views from the host before drawing them: list every field of the view in a `VIEW_SHAPE` for `coerceView` (see Outrank's `cleanView`). Put `inviteBox()` from `common/page.js` in the waiting room, and for the host, `moveRoomBox()` from `common/games.js` there and after a game. Draw names with `markHtml()` from `common/profile.js` before them (and `myMarkButton()` for the player's own, once on the page, so they can change it), and `reactionsBar()` from `common/chat.js` above the chat box. Number chat messages (`n`), so new ones are still told apart after a hand-off.
 5. Add tests next to it, including a random-game test like Outrank's, which checks nobody is sent a secret and that `VIEW_SHAPE` covers every field. Add a card for the game on the home page.
 
+## Joining in with the shared features
+
+The vote for what's next, the night's standings, head to head and turn notifications work in every game without extra code, as long as the game:
+
+- calls its waiting room phase `lobby` and its finished-game phase `over`, with views that have `room`, `me`, `host`, `phase` and `players[id].name`;
+- calls `noteResult()` on every page when a game ends, the host's included, with `players`, `winners`, `practice` (for games against a bot) and a `key` that stays the same for the same finished game;
+- calls `getAttention()` from `common/attention.js` at the moments a player is needed.
+
+Whereabouts, the newest game, is a complete example of all of this.
+
 ## Checks a new game needs
 
 - **The build number check:** `.github/workflows/check.yml` lists the files that need a new `BUILD` when they change. Add the new game's `js/rules.js` to that list.
