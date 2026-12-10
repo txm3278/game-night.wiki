@@ -2,13 +2,13 @@ A party game for 3 to 10 players: everyone knows where they are except the outsi
 
 **Play:** https://txm3278.github.io/game-night/whereabouts/
 
-**On this page:** [How to play](#how-to-play) · [Points](#points) · [Settings](#settings) · [Playing and watching](#playing-and-watching) · [During a round](#during-a-round) · [When someone drops out](#when-someone-drops-out) · [After a round and a game](#after-a-round-and-a-game) · [Around the game](#around-the-game) · [The places](#the-places)
+**On this page:** [How to play](#how-to-play) · [Points](#points) · [Two outsiders](#two-outsiders) · [Settings](#settings) · [Playing and watching](#playing-and-watching) · [During a round](#during-a-round) · [When someone drops out](#when-someone-drops-out) · [After a round and a game](#after-a-round-and-a-game) · [Around the game](#around-the-game) · [The places](#the-places)
 
 ## How to play
 
 1. One person opens the page, enters a name and clicks **Create a room**. Everyone else opens the same page, enters their name and the 5-letter room code.
-2. Each round, the host's browser picks a place from the host's packs: a bakery, a ski lodge, a Mars colony. Everyone in the round sees it, with a role there (the baker, a customer, the delivery driver), except one player picked at random: **the outsider**, who sees only the list of places it could be. Everyone sees that same list.
-3. A random player starts. They tap someone and ask them a question about the place, out loud or in the chat. That player answers, then asks someone else, but not the person who just asked them. The screen shows whose turn it is, who asked whom, and the questions so far. If an asker holds the turn for 90 seconds, the host can pass it to the next player.
+2. Each round, the host's browser picks a place from the host's packs: a bakery, a ski lodge, a Mars colony. Everyone in the round sees it, with a role there (the baker, a customer, the delivery driver), except one player picked at random: **the outsider**, who sees only the list of places it could be. Everyone sees that same list. (With 8 players or more, the host can have two outsiders instead: see [Two outsiders](#two-outsiders).)
+3. A random player starts. They tap someone and ask them a question about the place, out loud or in the chat. That player answers, then asks someone else, but not the person who just asked them. The screen shows whose turn it is, who asked whom, the questions so far, and by the name of each player in the round, how many questions they've had this round, so the quiet ones get asked too. If an asker holds the turn for 90 seconds, the host can pass it to the next player.
 4. Show you know the place without giving it away: too vague and the others suspect you, too clear and the outsider works it out. The outsider listens, bluffs, and tries to blend in.
 5. **Accusing:** once a round, each player can stop the clock and accuse someone. Everyone else in the round votes yes or no. If every vote is yes, the round ends and the accused is revealed: the outsider, and the group wins; anyone else, and the outsider wins. Anything less, and play and the clock carry on.
 6. **Naming the place:** at any time outside a vote, the outsider can name the place from the list (two taps, so a slip doesn't count). Right, and the outsider wins the round; wrong, and the group does.
@@ -25,6 +25,15 @@ A party game for 3 to 10 players: everyone knows where they are except the outsi
 
 A round the host calls off scores nothing, and doesn't count as one of the game's rounds.
 
+## Two outsiders
+
+With the **Outsiders** setting on two, a round of 8 players or more has two outsiders (a smaller round has one, and its screen says so; with fewer than 8 lined up, the host sees a line by **Start**, and by **Play again**, saying the first round will have one). Each sees only that they're an outsider, never who the other is, and nothing on anyone's screen says it either. Everyone is told the round has two. The two are one side: they win or lose together.
+
+- **Accusing:** works as with one. If every vote is yes on either outsider, they're caught and the group wins; the other outsider loses with them. If every vote is yes on anyone else, the outsiders win.
+- **Naming the place:** either outsider can, at any time outside a vote. Right, and both win; wrong, and both lose.
+- **Time's up:** everyone votes for one player. If everyone with the most votes is an outsider (one alone on top, or the two tied), they're caught, and they get the last guess. With one caught, only they can make it, and the other stays hidden until the result. With both caught, either can make it, and the first guess counts; if one has gone, the other still can. Anyone else on top, even tied with an outsider, or no votes at all, and the outsiders win.
+- **Points:** when the outsiders win, each scores 3. When the group wins, everyone else in the round scores 1, and 1 more for whoever made the accusation that caught an outsider, if they're one of the group. An outsider who accuses the other and gets them caught scores nothing: their side lost. Both outsiders count on tonight's scoreboard as having played the outsider.
+
 ## Settings
 
 The host sets these in the waiting room. The host's browser remembers them for the next room they create.
@@ -33,20 +42,23 @@ The host sets these in the waiting room. The host's browser remembers them for t
 - **Rounds:** 3, 5 (the default), 8 or 10.
 - **Each round:** 3, 5, 8 (the default) or 10 minutes. About a minute per player works well.
 - **Roles:** a role at the place for everyone but the outsider (the default), or just the place.
+- **Outsiders:** one (the default), or two in a round of 8 players or more (see [Two outsiders](#two-outsiders)).
 
 ## Playing and watching
 
 - **Playing:** 3 to 10 people play each round, in the order they came in. Anyone else watches, and anyone can switch between playing and watching in the waiting room (**Play** or **Watch instead**).
 - **Arriving mid-round:** people who join during a round watch it, and play from the next round if there's a place. If all 10 places are taken, the screen says so, and they play once one comes free. Someone watching never sees the place, the roles or the outsider until the round's result, like everyone.
-- **Your card:** your place and role, or that you're the outsider, sit at the top of the screen. Every card is the same paper luggage tag, laid out the same way, the outsider's included ("You're the outsider", with a line on what to do where the others have their role), so nobody can spot it across a table. Nothing else on a round's screen takes the outsider's or the group's colour either; those colours are kept for the result. **Cover** hides the card, for anyone sitting beside you; while it's covered, the outsider's list doesn't show the buttons to name the place either.
-- **The list of places:** everyone sees the same list of places that could be in play, with nothing on it picked out. It's folded under **Places that could be in play**, the same way for everyone; open it with a tap, and it stays open or shut in your tab from round to round. It stays on screen during votes (naming the place waits until the vote is over), and is open for everyone during a caught outsider's last guess.
+- **Your card:** your place and role, or that you're the outsider, sit at the top of the screen. Every card is the same paper luggage tag, laid out the same way, the outsider's included ("You're the outsider", or with two "You're an outsider", with a line on what to do where the others have their role), so nobody can spot it across a table. The place and the role each take two lines' room on the tag, wrapped or not, so a long place or role doesn't make a card taller than the outsider's. Nothing else on a round's screen takes the outsider's or the group's colour either; those colours are kept for the result. **Cover** hides the card, for anyone sitting beside you; while it's covered, the outsider's list doesn't show the buttons to name the place, and your marks on it are hidden too.
+- **The list of places:** everyone sees the same list of places that could be in play, with nothing on it picked out, and each place drawn the same way for everyone. It's folded under **Places that could be in play**, the same way for everyone; open it with a tap, and it stays open or shut in your tab from round to round. It stays on screen during votes (naming the place waits until the vote is over), and is open for everyone during a caught outsider's last guess. The outsider names the place by tapping its name twice.
+- **Your marks:** by each place on the list is a circle you can tap to mark it for yourself: once for ruled out (greyed and struck through, still easy to read), again for maybe (picked out with a yellow circle, the same for everyone), and again to clear it. Marks are only ever on your own screen: they're never sent to the host or anyone else. Everyone has these notes, the players who know the place too, and only you see yours. If someone's looking over your shoulder, **Cover** hides them along with your card. They last through a reload of the page during the round, and every round starts with none. They work from the keyboard too, and a screen reader reads each place with its mark.
 
 ## During a round
 
 - **The clock:** the round's time counts down on every screen. It stops while an accusation is voted on, and carries on from there if the vote fails. The host can pause it and start it again; a pause holds through a vote.
 - **Votes:** an accusation's vote closes once everyone has voted, or after 45 seconds; the vote when time's up after 60. Until then each player sees who has voted and who it's still waiting for ("Waiting for Sam and Pat"), and their own vote, which they can change. A vote is counted early once everyone has voted, apart from anyone who has been gone 20 seconds or has left; someone who has only just dropped out (or everyone, for the few seconds after the host's page reloads) still gets the chance to vote. When an accusation's time runs out, anyone who didn't vote counts against it unless they've been gone 20 seconds or left, and it always takes two yes votes at least.
 - **Who said what:** once a vote is counted, everyone sees how each player voted.
-- **Last guess:** a caught outsider has 45 seconds to name the place. Out of time, and the group wins. If they've been gone 20 seconds, the group wins then, without waiting out the clock.
+- **Last guess:** a caught outsider has 45 seconds to name the place. Out of time, and the group wins. If they've been gone 20 seconds (with two caught, both of them), the group wins then, without waiting out the clock.
+- **Who's been asked:** by each name in the round, on the **Ask** buttons and in the players list, is a small number: the questions they've had this round, 0 for anyone not asked yet. People watching, or joining at the next round, don't have one.
 - **Nudge:** anyone waiting on a slow asker can nudge them after 30 seconds, at most once every 20 seconds. The asker hears a sound and sees a message; if their tab is in the background, its title flashes.
 - **Pass the turn:** once an asker has had the turn for 90 seconds, here or not, the host gets a **Pass (name)'s turn on** button. The turn goes to the next player in the round who's online.
 
@@ -59,7 +71,7 @@ The host sets these in the waiting room. The host's browser remembers them for t
 
 ## After a round and a game
 
-- **The round's result:** the place, who the outsider was, everyone's roles, how everyone voted (the accusations and the vote when time was up), and who scored what. The host can move on at once; anyone who played the round can move on 10 seconds later.
+- **The round's result:** the place, who the outsider was (or the outsiders), everyone's roles, and beside them the whole chain of who asked whom that round and how many were asked, with the outsiders' names picked out. Where a turn was taken from someone who dropped out, or passed on by the host, the chain starts afresh and says so ("turn taken", "turn passed on"), and a long chain carries on over lines of six names, so it reads on a phone; then how everyone voted (the accusations and the vote when time was up), and who scored what. The host can move on at once; anyone who played the round can move on 10 seconds later.
 - **The end of the game:** the winners (with confetti for them), the points table, and a line on how each round went. The host can play again with the same settings (with at least 3 players online, as for Start; until then the result stays up), or go back to the waiting room. The host can also end a game part way through; it doesn't count on the scoreboard.
 - **Tonight's scoreboard:** games won, points, rounds won as the outsider out of rounds played as the outsider, and accusations that caught the outsider, kept across games in the same room until the host clears it. Someone who leaves and comes back under the same name keeps their row, and their points in the game under way, including what they score in a round they left part way through: it all goes on the one row.
 - **Your games:** each finished game goes on the home page's list of past games. Tonight's summary there names the slyest outsider of the night: the one who named the place with the most time to spare.

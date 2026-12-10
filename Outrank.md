@@ -20,13 +20,14 @@ A card game on a 5×5 board for two players, or four as partners: beat your oppo
 - **Taking over:** someone watching can take over a seat if a player has been gone for 30 seconds (or left on purpose), and whoever takes over a seat on turn gets a full turn of their own. Between games, anyone can sit in for a player who's offline.
 - **The host** can end a game that can't go on and swap colors between games, and a scoreboard keeps track of the night.
 - **Rematch:** after a game either player can ask for a rematch: the next game starts once both have (with partners, once all four have, bots aside).
-- **Winner stays on:** when the host turns it on, people watching can get in line to play (and leave it again). After each game the loser's seat goes to the first person in line, and the loser goes to the back of the line. The waiting room and the result show who's in line and how many games in a row the winner has won.
+- **Winner stays on:** when the host turns it on, people watching can get in line to play (and leave it again). After each game the loser's seat goes to the first person in line, and the loser goes to the back of the line. The waiting room and the result show who's in line and how many games (or, in matches, how many matches) in a row the winner has won.
   - In a match, the line waits until the match is won; then the match's loser steps down.
   - On a draw, whoever won the game before keeps their seat and the other player steps down. If neither did (their first game together), both stay and play again.
   - A practice bot gives its seat to the next in line after any game, won or lost, so it only plays while nobody is waiting. The person who played it stays.
   - Someone in line who's offline keeps their place, and the next person goes instead. With nobody to go, nothing changes.
   - The daily deal doesn't move the line.
-  - A run of wins is the winner's own. It starts again when a bot wins, when the winner leaves the table (to watch, or out of the room), and when the host changes the number of players.
+  - A run of wins is the winner's own. It starts again when a bot wins, when the winner leaves the table (to watch, or out of the room), when the host changes the number of players, and when the host switches between single games and matches (a run counts one or the other: in matches, it's matches won in a row).
+  - **Challenge the table:** from two wins in a row, the header shows the run beside the holder's name (a crown and the count, "in a row" too where there's room), during games as well as between them, and it pops in as it reaches two and as it grows. Whoever ends a run of three or more gets confetti on their result, and everyone's result says whose run ended and how long it was (screen readers hear it with the result). A first look at the result, after a reload say, shows the line without the confetti. The daily deal doesn't show the run, since it isn't part of it.
   - With partners, see [Partners](#partners).
 
 ## Partners
@@ -44,7 +45,7 @@ Two against two, so four friends can play instead of two playing and two watchin
 - **Plans:** a planned move is dropped, with a note, if your partner plays on that space first, so you never cover your partner's card by surprise. A plan to cover a card of your own color that was already there when you planned it is still made.
 - **Clocks:** with a turn timer, each turn is timed as usual. With a time bank, each of the four has their own, running only on their own turn (in the opening, only the openers' banks run). During play each one's time shows in the order of turns, rather than in a row of its own.
 - **Matches:** a match belongs to two pairs. Colors swap after every game and each partner keeps their place; the header shows each pair's wins. New partners start a new match, and turning partners on or off part way through a match asks first, since it ends the match.
-- **Winner stays on:** the losing pair's seats go to the next two in line, and the losers go to the back of the line. With only one person waiting, they take the losing first partner's seat and the second partner stays on. On a draw, the pair that won the game before stays; if neither did, both stay. If a bot played, only the bots give up their seats, won or lost, as in a two-player game. A run of wins belongs to the pair, and starts again if either of them leaves the table or **Change partners** splits them up.
+- **Winner stays on:** the losing pair's seats go to the next two in line, and the losers go to the back of the line. With only one person waiting, they take the losing first partner's seat and the second partner stays on. On a draw, the pair that won the game before stays; if neither did, both stay. If a bot played, only the bots give up their seats, won or lost, as in a two-player game. A run of wins belongs to the pair, and starts again if either of them leaves the table or **Change partners** splits them up. The header shows it beside the pair's names, and when a pair ends a run of three or more, both of them get confetti.
 - **The practice bot:** a bot can take any of the four seats, so three friends and a bot, or each friend with a bot partner, can play; up to four bots, and the host can watch four bots play. Each plays only from its own seat's view, its own hand included: never its partner's. Games with a bot are practice. **Hint** shows what the bot would do in your seat.
 - **Two players only:** Undo and the daily deal.
 - **Taking over and nudges:** someone watching can take over any of the four seats as in a two-player game, hand and bank included, and a nudge goes to whoever is on turn.
@@ -127,6 +128,19 @@ One shuffle a day that everyone plays against the bot, so friends can compare ho
 - The bot's choices and any coin toss come from the date too, so the same moves get the same replies.
 - It has no Hint and no Undo, so everyone's result is their own. It's a game of its own: it isn't part of a match and doesn't move the winner-stays-on line. Someone taking a seat part way makes it an ordinary practice game.
 - It's played under the room's other settings (rules, tiebreak, clock); a new room has the standard ones. The result says when the rules weren't the standard ones.
-- At the end, **Copy your result** gives the date, how it went against the bot, your accuracy and the final board as colored squares, with no cards in it, so it gives nothing away to friends who haven't played yet. It's kept in this browser's past games with the practice games, apart from games against friends. It can be played again, but only the first try is anything to compare.
+- At the end, **Copy your result** gives the date, how it went against the bot, your accuracy and the final board as colored squares, with no cards in it, so it gives nothing away to friends who haven't played yet. Its last line gives the date as numbers too ("deal 2026-12-09"), so a friend's Outrank can read it back, whatever language their device writes dates in. It's kept in this browser's past games with the practice games, apart from games against friends. It can be played again, but only the first try is anything to compare.
+
+### Comparing with a friend
+
+- Paste a friend's copied result into **Compare with a friend's result**, under your own result, or **Compare a friend's result** on Outrank's first page. Both final boards go side by side, drawn small (who held each space, no cards), with how each of you did against the bot, each accuracy and who held more spaces.
+- Under your result, yours is the game on screen. On the first page, it's the first daily deal this browser played that day; if it has none, their board shows alone, with a note.
+- The pasted text is read as numbers, a board and a name (when someone who watched copied it, it names who played). Anything that doesn't read as one whole result is turned away with a plain message: not a daily deal result, more than one, no date, a board missing a row, a board and score that don't agree, and so on. A result copied before the date was added can't be compared. A result passed on by a chat app or by email still reads: with spaces added or turned into non-breaking ones, the chat's own words around it, or quoted in a reply with ">" in front of each line. A paste box takes up to 2,000 characters, far more than one result, and the box under your result starts empty again for each new game.
+- If the two of you played under different rules, the comparison says so.
+
+### Your run
+
+- Outrank's first page shows your run: how many days in a row you've played the daily deal, and how many in a row you've won it. Both count back from today, or from yesterday while today's is still to play, so a run isn't over until a day is missed. A day not won ends the run of wins, not the run of days played.
+- A daily deal counts once you've played it to the end (resigning included), in this browser. Only the first try at each day's deal is kept, and only the latest year of days.
+- Only a deal dated yesterday, today or tomorrow on your own device is kept. The date comes from the host's device, which can be a day either side of yours across time zones, but no more, so a host's page can't add days you never played to your run.
 
 See [In every game](In-both-games) for symbols, reactions, the vote for what's next, tonight's standings and moving the room to another game.

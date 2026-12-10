@@ -27,6 +27,7 @@ In the waiting room and after a game, the host can take the whole room to anothe
 When a game ends, a bar at the foot of everyone's screen asks **What next?**, with a button for each game. This game's is **Same again**. Tap the one you'd like to play next, or tap it again to take your vote back. Each button shows how many votes it has.
 
 - **The host decides:** the host sees the votes beside the buttons for playing something else, then plays again or takes everyone to the game the room wants.
+- **Pick for us:** once anyone has voted, the host also has a **Pick for us** button by the votes. It picks the game with the most votes and asks "Sure? Take everyone to Crosstalk"; a second tap moves the room, with the usual heads-up. A tie is settled at random, once: tapping again after "Sure?" has gone by picks the same game, as long as it still has the most votes. If **Same again** has the most, nobody moves, and the host is told to start the next game.
 - **Who counts:** everyone in the room can vote, watchers too. Someone who goes offline drops out of the count until they're back. Your vote stays through a reload of your page, or a new host.
 - **Not against the bot:** after a practice game with nobody else in the room, nobody is asked.
 - **Out of the way:** the **×** puts the vote away, and **What next?** brings it back. The next result asks again. Starting a game, or going back to the waiting room, clears the votes.
@@ -35,10 +36,17 @@ When a game ends, a bar at the foot of everyone's screen asks **What next?**, wi
 
 One table for the whole evening, the same on everyone's screen: how many games each person has played and won tonight, in every game the room has played, with the most wins at the top. Between games, **Standings** at the foot of the screen opens it.
 
+- **Game by game:** once the room has played more than one kind of game, a table for each follows the one for the whole night, the most played first. A **Drawn** column shows only if someone drew.
+- **Named:** Crosstalk's table adds up how many of the other team's words each player's team named at the end of each game (in the go after the game, or in a tiebreak).
+- **Share a picture:** makes a picture of the standings, with the date and every table, to post in the group chat. On a phone it opens the share sheet; elsewhere it saves the picture, named with the day, and the standings say so. A long table ends "and 4 more", and a long name is drawn smaller.
 - **The host keeps it:** the host's browser holds the table, so it carries on through a reload or a new host, and goes along when the host takes the room to another game. Taking the room back to a room from earlier in the night joins the two tables up, game by game, so none is lost or counted twice.
 - **What counts:** every finished game, team games included. Games against the practice bot don't count.
 - **A new night:** a break of more than four hours starts the table again.
 - **By name:** each row is a name. Someone who changes their name during the night gets a second row, and two people with the same name share one.
+
+## Who's looking
+
+When someone's game is out of sight on their screen (another tab, another app, or a locked phone), a 💤 shows by their name in the player list for everyone, and goes when they're back. It's a hint for when to give someone a nudge, nothing more. The host's own page shows it too. Someone who flicks back and forth a lot may show it a few seconds late, and someone offline shows as offline instead.
 
 ## Notifications on your turn
 
@@ -65,6 +73,7 @@ The home page shows your record against each person you've played, from the game
 - **Who counts:** whoever was on the other side. In a team game that's everyone on the other team; your teammates aren't counted. Games you watched and practice games aren't in it.
 - **What can't be counted:** older games, from before the site noted who won, drawn team games, and a Whereabouts game where everyone tied for first don't say who was on the other side. The card says how many it left out.
 - **By name:** each line is a name. Someone who changes their name shows up as a new person, and two friends with the same name share a line.
+- **Same person, two names?** Join the two names under the card (pick a name, then the one it counts as), and they count as one person: one line here, with "Also played as" under it, and the name it counts as in your latest games. Each join is listed with **Undo**. Two names that played in the same game are two people, so they can't be joined. Joins are kept in your browser only, and change nothing else: the export, the Tonight card and anyone else's games keep the names as they were played.
 
 ## Tonight
 
